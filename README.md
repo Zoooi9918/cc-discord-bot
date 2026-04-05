@@ -80,9 +80,15 @@ docker compose down
 
 ```env
 DISCORD_TOKEN=your_bot_token_here
-DISCORD_GUILD_ID=your_guild_id_here  # Optional: faster command sync
-DATABASE_URL=postgresql://user:password@host:5432/database
+DATABASE_URL=postgresql://user:password@host:port/database
 ```
+
+**Note:** Guild ID is now read from `src/data/guild_config.jsonc` instead of `.env`
+
+**Supabase Connection:**
+- Use the **Connection Pooler URL** (port 6543) instead of Direct Connection
+- Direct connection (`db.xxx.supabase.co`) may be IPv6-only in some regions
+- Pooler URL: `postgresql://postgres.xxx:password@aws-region.pooler.supabase.com:6543/postgres`
 
 **Important:** If your password contains special characters (@, #, etc.), URL-encode them:
 - `@` → `%40`
@@ -399,9 +405,10 @@ cc-discord-bot/
 
 | Issue | Solution |
 |-------|----------|
-| Commands not showing | Wait 1 hour for global sync, or set `DISCORD_GUILD_ID` |
+| Commands not showing | Guild ID is read from `guild_config.jsonc`. Commands sync automatically on bot start. |
 | "Application not responding" | Check DATABASE_URL format, URL-encode special characters in password |
 | "could not translate host name" | Password not URL-encoded, encode special characters |
+| "Network is unreachable" (Docker IPv6) | Docker IPv6 issue with Supabase. Fixed by using `network_mode: "host"` in docker-compose.yml |
 | PrivilegedIntentsRequired | Enable Server Members + Message Content in Discord Developer Portal |
 | Scripts disabled (Windows) | Run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` |
 | Database tables missing | Run `src/data/schema.sql` in Supabase SQL Editor |

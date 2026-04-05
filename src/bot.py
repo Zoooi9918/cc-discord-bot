@@ -7,11 +7,15 @@ sys.path.insert(0, os.path.dirname(__file__))
 import discord
 from discord.ext import commands
 from dotenv import load_dotenv
+from config import ConfigManager
 
 load_dotenv()
 
 TOKEN = os.getenv("DISCORD_TOKEN")
-GUILD_ID = os.getenv("DISCORD_GUILD_ID")
+
+# Load guild ID from guild_config.jsonc
+config_manager = ConfigManager()
+GUILD_ID = config_manager.get_guild_id()
 
 intents = discord.Intents.default()
 intents.members = True  # Required for member events
@@ -59,17 +63,16 @@ COGS = [
 async def on_ready():
     print(f"{bot.user} has connected to Discord!")
     print(f"Bot is in {len(bot.guilds)} guild(s)")
+    # Clear existing commands to avoid redundancy
+    bot.tree.clear_commands(guild=guild)
+    bot.tree.clear_commands(guild=None)
 
     if GUILD_ID:
         guild = discord.Object(id=int(GUILD_ID))
-        # Clear existing commands to avoid redundancy
-        bot.tree.clear_commands(guild=guild)
         bot.tree.copy_global_to(guild=guild)
         await bot.tree.sync(guild=guild)
         print(f"Cleared and synced commands to guild {GUILD_ID}")
     else:
-        # Clear existing global commands to avoid redundancy
-        bot.tree.clear_commands(guild=None)
         await bot.tree.sync()
         print("Cleared and synced commands globally")
 
