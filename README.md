@@ -63,13 +63,13 @@ cp .env.example .env
 # Edit .env with your DISCORD_TOKEN and DATABASE_URL
 
 # Build and run
-docker-compose up -d
+docker compose up -d
 
 # View logs
-docker-compose logs -f
+docker compose logs -f
 
 # Stop
-docker-compose down
+docker compose down
 ```
 
 ---
