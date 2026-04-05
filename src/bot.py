@@ -62,12 +62,16 @@ async def on_ready():
 
     if GUILD_ID:
         guild = discord.Object(id=int(GUILD_ID))
+        # Clear existing commands to avoid redundancy
+        bot.tree.clear_commands(guild=guild)
         bot.tree.copy_global_to(guild=guild)
         await bot.tree.sync(guild=guild)
-        print(f"Synced commands to guild {GUILD_ID}")
+        print(f"Cleared and synced commands to guild {GUILD_ID}")
     else:
+        # Clear existing global commands to avoid redundancy
+        bot.tree.clear_commands(guild=None)
         await bot.tree.sync()
-        print("Synced commands globally")
+        print("Cleared and synced commands globally")
 
 
 async def load_cogs():

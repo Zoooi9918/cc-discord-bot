@@ -122,6 +122,11 @@ Edit `src/data/guild_config.jsonc` to configure:
 4. Copy Bot Token → paste in `.env`
 5. Invite bot with Administrator permission (or specific permissions)
 
+**Discord Command Limits:**
+- 100 slash commands per guild (server-specific)
+- 100 slash commands globally (across all servers)
+- Commands are cleared and re-registered on bot restart to avoid redundancy
+
 ---
 
 ## Permission System
