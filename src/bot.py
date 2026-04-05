@@ -1,0 +1,92 @@
+import os
+import sys
+
+# Add src to path for imports
+sys.path.insert(0, os.path.dirname(__file__))
+
+import discord
+from discord.ext import commands
+from dotenv import load_dotenv
+
+load_dotenv()
+
+TOKEN = os.getenv("DISCORD_TOKEN")
+GUILD_ID = os.getenv("DISCORD_GUILD_ID")
+
+intents = discord.Intents.default()
+intents.members = True  # Required for member events
+intents.message_content = True  # Required for custom commands
+
+bot = commands.Bot(command_prefix="!", intents=intents)
+
+# Reorganized cogs with command groups to stay under 100 commands
+# Each folder contains one command group
+COGS = [
+    # Admin (/admin)
+    "cog.admin.admin",
+    # Config (/config)
+    "cog.config.config",
+    # Moderation (/moderation)
+    "cog.moderation.moderation",
+    # Economy (/economy)
+    "cog.economy.economy",
+    # Gamble (/gamble - PvE and PvP)
+    "cog.gamble.gamble",
+    # Level (/level)
+    "cog.level.level",
+    # Fun (/fun)
+    "cog.fun.fun",
+    # Social (/social)
+    "cog.social.social",
+    # Help (/help)
+    "cog.help.help",
+    # Ticket (/ticket)
+    "cog.ticket.ticket",
+    # Giveaway (/giveaway)
+    "cog.giveaway.giveaway",
+    # Role (/role)
+    "cog.role.role",
+    # Info (/info)
+    "cog.info.info",
+    # Remind (/remind)
+    "cog.remind.remind",
+    # Utility (Dynamic VC)
+    "cog.utility.utility",
+]
+
+
+@bot.event
+async def on_ready():
+    print(f"{bot.user} has connected to Discord!")
+    print(f"Bot is in {len(bot.guilds)} guild(s)")
+
+    if GUILD_ID:
+        guild = discord.Object(id=int(GUILD_ID))
+        bot.tree.copy_global_to(guild=guild)
+        await bot.tree.sync(guild=guild)
+        print(f"Synced commands to guild {GUILD_ID}")
+    else:
+        await bot.tree.sync()
+        print("Synced commands globally")
+
+
+async def load_cogs():
+    for cog in COGS:
+        try:
+            await bot.load_extension(cog)
+            print(f"✅ Loaded: {cog}")
+        except Exception as e:
+            print(f"❌ Failed to load {cog}: {e}")
+
+
+async def main():
+    async with bot:
+        await load_cogs()
+        await bot.start(TOKEN)
+
+
+if __name__ == "__main__":
+    import asyncio
+    if not TOKEN:
+        raise ValueError("DISCORD_TOKEN not found in environment variables")
+    asyncio.run(main())

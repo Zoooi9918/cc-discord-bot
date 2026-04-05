@@ -1,0 +1,170 @@
+{
+  // ==================== GUILD INFO ====================
+  "guild": {
+    "name": "cc",
+    "id": "869985892696215632"
+  },
+
+  // ==================== DISCORD STRUCTURE ====================
+  "categories": [
+    { "name": "┌────────新起点────────┐", "id": "1188312221034479807" },
+    { "name": "┌────────闲聊区────────┐", "id": "1192484075122983042" },
+    { "name": "┌────────游戏区────────┐", "id": "1489861764400152736" },
+    { "name": "┌────────语音区────────┐", "id": "1489885177697140850" },
+    { "name": "┌────────管理区────────┐", "id": "1186466572219461652" },
+    { "name": "┌────────  工 单  ────────┐", "id": "1489969399103488100" }
+  ],
+
+  "text_channels": [
+    { "name": "🗽〡欢迎新成员", "id": "1188316445520703508" },
+    { "name": "📗〡规则", "id": "1188309038291746876" },
+    { "name": "🈯〡公告通知", "id": "1188314388449472512" },
+    { "name": "✅〡验证区", "id": "1188302223168503908" },
+    { "name": "🀄〡中文", "id": "1202285372038451200" },
+    { "name": "🔤〡english", "id": "1202286633362391100" },
+    { "name": "🈂〡ニホンゴ", "id": "1202288417699004466" },
+    { "name": "☯〡한국어", "id": "1202289346141753374" },
+    { "name": "5️⃣〡gta-v", "id": "1489862660999872533" },
+    { "name": "🌏〡minecraft", "id": "1489862908736311517" },
+    { "name": "moderator-only", "id": "1188309038291746877" },
+    { "name": "bot-logs", "id": "1488552140866584879" }
+  ],
+
+  "voice_channels": [
+    { "name": "🙊〡挂机", "id": "1202289804868329562" },
+    { "name": "［点我进入语音频道］", "id": "1489885757932834927" }
+  ],
+
+  // ==================== ROLES ====================
+  "roles": {
+    // C-Level Executive Roles
+    "CEO": "1489881984980357190",       // CEO〡首席执行官 - Full permissions
+    "COO": "1489883430413008908",       // COO〡首席运营官 - Operations
+    "CTO": "1489883551854887073",       // CTO〡首席技术官 - Tech/Bot
+    "CFO": "1489883173293789346",       // CFO〡首席财务官 - Financial
+    "CHRO": "1489883800237248642",      // CHRO〡首席人力资源官 - HR/Mod
+    "CIO": "1489883695803531304",       // CIO〡首席信息官 - Info
+    
+    // System Roles
+    "BOT": "1489225225290907698",       // BOT〡机器人
+    "MUTED": "870976419570782240",      // Muted role
+    "VERIFIED": "1188301309623939085",  // Basic member permissions
+    
+    // Self-assignable Roles
+    "GTA": "1489825864395915344",
+    "MINECRAFT": "1489827427495444570"
+  },
+  
+  // ==================== PERMISSION GROUPS ====================
+  // Add role IDs to grant permissions - no code changes needed
+  "permissions": {
+    "hr_moderation": [
+      "1489881984980357190",  // CEO
+      "1489883800237248642"   // CHRO
+    ],
+    "finance": [
+      "1489881984980357190",  // CEO
+      "1489883173293789346"   // CFO
+    ],
+    "tech": [
+      "1489881984980357190",  // CEO
+      "1489883551854887073"   // CTO
+    ],
+    "operations": [
+      "1489881984980357190",  // CEO
+      "1489883430413008908"   // COO
+    ],
+    "admin": [
+      "1489881984980357190"   // CEO
+    ]
+  },
+  
+  // Roles that users can self-assign via dropdown
+  "self_assignable_roles": [
+    "1489825864395915344",   // GTA
+    "1489827427495444570"    // MINECRAFT
+  ],
+
+  // ==================== BOT CONFIGURATION ====================
+  "bot_config": {
+    "prefix": "!",
+    
+    "channels": {
+      "logs": { "name": "bot-logs", "id": "1488552140866584879" },
+      "welcome": { "name": null, "id": null },
+      "goodbye": { "name": null, "id": null },
+      "announcements": { "name": null, "id": null },
+      "starboard": { "name": "starboard", "id": null },
+      "leveling": { "name": null, "id": null },
+      "suggestions": { "name": null, "id": null },
+      "reports": { "name": null, "id": null },
+      "join_vc": { "name": null, "id": "1489885757932834927" },
+      "counting": { "name": null, "id": null },
+      "ticket_category": { "name": "工单", "id": "1489969399103488100" }
+    },
+
+    "system_roles": {
+      "muted": { "name": "Muted", "id": "870976419570782240" },
+      "auto_role": { "name": null, "id": null },
+      "support": { "name": "Support", "id": null },
+      "dj": { "name": "DJ", "id": null }
+    },
+
+    "features": {
+      "logging": true,
+      "welcome": false,
+      "goodbye": false,
+      "auto_role": false,
+      "leveling": true,
+      "starboard": false,
+      "anti_spam": false,
+      "anti_link": false,
+      "economy": true,
+      "counting": false
+    },
+
+    "messages": {
+      "welcome": "Welcome to {server}, {user}! 🎉",
+      "goodbye": "Goodbye {user}, we'll miss you! 👋",
+      "level_up": "🎉 {user} reached level {level}!"
+    },
+
+    "leveling_config": {
+      "xp_per_message_min": 15,
+      "xp_per_message_max": 25,
+      "xp_cooldown": 60
+    },
+
+    "starboard_config": {
+      "threshold": 3,
+      "emoji": "⭐"
+    },
+
+    "anti_spam_config": {
+      "max_messages": 5,
+      "interval": 5,
+      "action": "timeout",
+      "timeout_duration": 5
+    },
+
+    "economy_config": {
+      "currency_name": "coins",
+      "currency_emoji": "🪙",
+      "daily_amount": 100,
+      "work_min": 50,
+      "work_max": 200
+    },
+
+    "dynamic_voice": {
+      "prefix": "vc",
+      "user_limit": 0,
+      "bitrate": 64000
+    }
+  },
+
+  // ==================== LOGGING ====================
+  "logging": {
+    "channel_id": "1488552140866584879",
+    "enabled": true
+  }
+}

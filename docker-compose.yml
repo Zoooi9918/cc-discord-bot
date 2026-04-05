@@ -1,0 +1,11 @@
+services:
+  bot:
+    build: .
+    container_name: cc-discord-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - DISCORD_GUILD_ID=${DISCORD_GUILD_ID}
+      - DATABASE_URL=${DATABASE_URL}
